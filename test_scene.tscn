@@ -16,3 +16,12 @@ walk_speed = 5.0
 
 [node name="CharacterBody3D2" parent="." unique_id=666732326 instance=ExtResource("2_ia1lp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
+
+[node name="CharacterBody3D3" parent="." unique_id=1071211964 instance=ExtResource("2_ia1lp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -7)
+
+[node name="CharacterBody3D4" parent="." unique_id=1727814446 instance=ExtResource("2_ia1lp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, -7)
+
+[node name="CharacterBody3D5" parent="." unique_id=1251752987 instance=ExtResource("2_ia1lp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -7)

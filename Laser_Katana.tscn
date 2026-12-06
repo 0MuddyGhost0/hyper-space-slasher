@@ -9,6 +9,7 @@ script = ExtResource("2_rubmr")
 Hitbox = NodePath("Area3D")
 Animation_Player = null
 Effect = 0
+weapon_bonus = 0.25
 metadata/_custom_type_script = "uid://c1uvyfxgy64yr"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g3cpm"]

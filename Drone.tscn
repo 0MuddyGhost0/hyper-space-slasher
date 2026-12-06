@@ -6,7 +6,8 @@
 [sub_resource type="Resource" id="Resource_1vivr"]
 script = ExtResource("2_3rlx3")
 Health = 100
-Movement_Type = null
+Speed = 3.0
+Movement_Type = 1
 Hitbox = null
 metadata/_custom_type_script = "uid://bwc3wohwa3us"
 
@@ -16,6 +17,9 @@ height = 0.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1vivr"]
 radius = 0.3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8vrlf"]
+radius = 15.0
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=666732326]
 script = ExtResource("1_3rlx3")
@@ -28,3 +32,10 @@ mesh = SubResource("SphereMesh_1vivr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1196008465]
 shape = SubResource("SphereShape3D_1vivr")
+
+[node name="Detection_Area" type="Area3D" parent="." unique_id=295018181]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Detection_Area" unique_id=699432365]
+shape = SubResource("SphereShape3D_8vrlf")
+
+[connection signal="body_entered" from="Detection_Area" to="." method="_on_detection_area_body_entered"]

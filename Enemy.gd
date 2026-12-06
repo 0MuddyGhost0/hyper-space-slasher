@@ -1,5 +1,5 @@
 class_name Enemy
-extends Node3D
+extends CharacterBody3D
 
 @export var enemy_data : Enemy_Data
 
