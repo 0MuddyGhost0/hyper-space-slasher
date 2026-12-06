@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsax4krwqn3kp"]
 
 [ext_resource type="Script" uid="uid://bn6ccrugd4tq5" path="res://character/scripts/movement_controller.gd" id="1_exc3k"]
+[ext_resource type="PackedScene" uid="uid://cbm1dhh6q157k" path="res://Laser_Katana.tscn" id="2_g3cpm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
 height = 1.8
@@ -8,11 +9,13 @@ height = 1.8
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_exc3k"]
 height = 1.0
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=306559223 node_paths=PackedStringArray("col_stand", "col_crouch")]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=306559223 node_paths=PackedStringArray("col_stand", "col_crouch", "weapon")]
 script = ExtResource("1_exc3k")
+walk_speed = 10.0
 coyote_time = 5.0
 col_stand = NodePath("state_standing")
 col_crouch = NodePath("state_crouching")
+weapon = NodePath("Head/Laser_katana")
 
 [node name="Collision_checker" type="RayCast3D" parent="." unique_id=490536853]
 target_position = Vector3(0, 0.9, 0)
@@ -26,9 +29,18 @@ shape = SubResource("CapsuleShape3D_exc3k")
 
 [node name="Head" type="Node3D" parent="." unique_id=1871931386]
 
+[node name="Laser_katana" parent="Head" unique_id=794956337 instance=ExtResource("2_g3cpm")]
+
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1203589316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 
 [node name="Hand" type="Node3D" parent="Head" unique_id=1971022258]
 
 [node name="coyote_timer" type="Timer" parent="." unique_id=828571226]
+one_shot = true
+
+[node name="mult_timer" type="Timer" parent="." unique_id=1794090006]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="mult_timer" to="." method="_on_mult_timer_timeout"]

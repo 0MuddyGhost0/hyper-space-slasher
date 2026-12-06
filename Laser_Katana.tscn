@@ -2,17 +2,27 @@
 
 [ext_resource type="Script" uid="uid://bq4snu4h4i443" path="res://laser_katana.gd" id="1_v7oax"]
 [ext_resource type="Script" uid="uid://c1uvyfxgy64yr" path="res://weapon_data.gd" id="2_rubmr"]
+[ext_resource type="PackedScene" uid="uid://ttlr7xof1xgf" path="res://Assets/3D/Laser_katana.glb" id="3_jvfvv"]
 
-[sub_resource type="Resource" id="Resource_1vivr"]
+[sub_resource type="Resource" id="Resource_rubmr"]
 script = ExtResource("2_rubmr")
 Hitbox = NodePath("Area3D")
+Animation_Player = null
 Effect = 0
 metadata/_custom_type_script = "uid://c1uvyfxgy64yr"
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_g3cpm"]
+size = Vector3(1.6, 1.3000001, 1.4)
+
 [node name="Laser_katana" type="Node3D" unique_id=794956337]
 script = ExtResource("1_v7oax")
-weapon_preset = SubResource("Resource_1vivr")
+weapon_data = SubResource("Resource_rubmr")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1005459427]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=630717253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15000004, -1)
+shape = SubResource("BoxShape3D_g3cpm")
+
+[node name="Laser_katana" parent="." unique_id=1598316520 instance=ExtResource("3_jvfvv")]
+transform = Transform3D(-0.9830879, -0.17978007, -0.034890212, -0.027703099, -0.04233477, 0.99871933, -0.18102694, 0.9827954, 0.036638334, 0.25, 0.165, -0.525)

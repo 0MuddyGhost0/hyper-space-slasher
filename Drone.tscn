@@ -1,18 +1,30 @@
 [gd_scene format=3 uid="uid://bplv2mgxg57ub"]
 
-[ext_resource type="Script" uid="uid://h6awv56fuhs4" path="res://Enemy.gd" id="1_1eobg"]
+[ext_resource type="Script" uid="uid://fjojoclsdtep" path="res://drone.gd" id="1_3rlx3"]
 [ext_resource type="Script" uid="uid://bwc3wohwa3us" path="res://Enemy_Data.gd" id="2_3rlx3"]
 
-[sub_resource type="Resource" id="Resource_1eobg"]
+[sub_resource type="Resource" id="Resource_1vivr"]
 script = ExtResource("2_3rlx3")
-Health = 35
-Speed = 2.0
-Damage = 20
-Aggro_Range = 45
-Movement_Type = 1
+Health = 100
+Movement_Type = null
 Hitbox = null
 metadata/_custom_type_script = "uid://bwc3wohwa3us"
 
-[node name="Node3D" type="Node3D" unique_id=145652074]
-script = ExtResource("1_1eobg")
-enemy_data = SubResource("Resource_1eobg")
+[sub_resource type="SphereMesh" id="SphereMesh_1vivr"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1vivr"]
+radius = 0.3
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=666732326]
+script = ExtResource("1_3rlx3")
+enemy_data = SubResource("Resource_1vivr")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=145652074]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1465219963]
+mesh = SubResource("SphereMesh_1vivr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1196008465]
+shape = SubResource("SphereShape3D_1vivr")

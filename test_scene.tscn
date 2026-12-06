@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://6o17aewaurw5"]
+
+[ext_resource type="PackedScene" uid="uid://bsax4krwqn3kp" path="res://character/Player_character.tscn" id="1_uhqqe"]
+[ext_resource type="PackedScene" uid="uid://bplv2mgxg57ub" path="res://Drone.tscn" id="2_ia1lp"]
+
+[node name="Node3D" type="Node3D" unique_id=1775854657]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=155846966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(16, 0.5, 18)
+
+[node name="CharacterBody3D" parent="." unique_id=306559223 instance=ExtResource("1_uhqqe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+walk_speed = 5.0
+
+[node name="CharacterBody3D2" parent="." unique_id=666732326 instance=ExtResource("2_ia1lp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7)
