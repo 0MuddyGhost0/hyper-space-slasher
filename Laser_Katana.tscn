@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cbm1dhh6q157k"]
+
+[ext_resource type="Script" uid="uid://bq4snu4h4i443" path="res://laser_katana.gd" id="1_v7oax"]
+[ext_resource type="Script" uid="uid://c1uvyfxgy64yr" path="res://weapon_data.gd" id="2_rubmr"]
+
+[sub_resource type="Resource" id="Resource_1vivr"]
+script = ExtResource("2_rubmr")
+Hitbox = NodePath("Area3D")
+Effect = 0
+metadata/_custom_type_script = "uid://c1uvyfxgy64yr"
+
+[node name="Laser_katana" type="Node3D" unique_id=794956337]
+script = ExtResource("1_v7oax")
+weapon_preset = SubResource("Resource_1vivr")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1005459427]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=630717253]
