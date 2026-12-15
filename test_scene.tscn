@@ -3,6 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://bsax4krwqn3kp" path="res://character/Player_character.tscn" id="1_uhqqe"]
 [ext_resource type="PackedScene" uid="uid://bplv2mgxg57ub" path="res://Drone.tscn" id="2_ia1lp"]
 
+[sub_resource type="Environment" id="Environment_1vivr"]
+ambient_light_source = 2
+ambient_light_color = Color(0.6917181, 0.8079446, 0.9179141, 1)
+ssao_enabled = true
+fog_enabled = true
+
 [node name="Node3D" type="Node3D" unique_id=1775854657]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=155846966]
@@ -25,3 +31,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, -7)
 
 [node name="CharacterBody3D5" parent="." unique_id=1251752987 instance=ExtResource("2_ia1lp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -7)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1730935706]
+environment = SubResource("Environment_1vivr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=722009471]
+transform = Transform3D(0.9999756, -2.3741603e-10, 0.006984174, -0.0025438594, 0.93130827, 0.36422306, -0.00650442, -0.36423194, 0.9312855, 0, 11.787084, 11.989373)
